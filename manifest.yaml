@@ -1,0 +1,321 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-reid
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Torchreid models (MobileNetV2 / OSNet / ResNet-50)
+    source: KaiyangZhou/deep-person-reid
+    url: https://github.com/KaiyangZhou/deep-person-reid
+    license: MIT
+  - component: ResNet-50 BoT model
+    source: michuanhaohao/reid-strong-baseline
+    url: https://github.com/michuanhaohao/reid-strong-baseline
+    license: MIT
+conversion_inputs:
+  included:
+  - path: conversion/assets/mobilenetv2/mobilenetv2_x1_0_1dot0_market.pth.onnx
+    size: 8868274
+    sha256: 53358c8738d2d83db7849e2c5b6079caceb79d630979f3c7bd7cf06105de7fc2
+  - path: conversion/assets/osnet/osnet_x1_0_market_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip.onnx
+    size: 8757268
+    sha256: f4865ff1e93752eee87d87c349340e93640d1d232ed329941127ae968c096a0f
+  - path: conversion/assets/resnet50/resnet50_market_xent.pth.onnx
+    size: 93957999
+    sha256: 8365a64957881dd4e2b328e403fbc0799069ba7958a18a90b34055c710f8e7f9
+  - path: conversion/assets/resnet50-bot-reid/resnet50-bot-reid.onnx
+    size: 110747976
+    sha256: dd78f9b8edf97455c5e6f80c2213a9a959e5024abff3b498c8647870f4cde621
+  not_included: []
+tasks:
+  reid:
+  - reid-mobilenetv2
+  - reid-osnet
+  - reid-resnet50
+  - resnet50-bot-reid
+models:
+  reid-mobilenetv2:
+    task: reid
+    chips:
+      a1000:
+        parts:
+        - package: mobilenetv2-a1000
+          stage: null
+          path: model/a1000/mobilenetv2-a1000
+          config: conversion/configs/a1000/mobilenetv2-a1000/reid.yaml
+          benchmark: benchmarks/a1000/mobilenetv2-a1000/reid.md
+          model_uid: 4063820043
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 128
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 128
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 3302390
+          files:
+            reid.ModelGraph.bin: 261f108643d8fbdc3e258e411e18231b72ba9f52b1caa26b52abc168631bbed5
+            reid.ModelGraph.bin.txt: 107b786b468828a4552cd86797f056edb5b7c918860fe90e35f1b913ae4bee1e
+            reid.meta: 4efa6cd7945d6abe984542efb2a8806f57bef3fc81d4b851363d330872ffb5b6
+            reid.sdag.bin: f1af7a2488e42cf46a11fa4f37d97bf9cbbdd1e179a87cb9b7acd5244eb5bd61
+            weights.bin: 4d9ef886b4c20a7793298d04f8374a5a3659ce628ab3efaa442ad9cfb88c700d
+          board_status: supported
+      c1200:
+        parts:
+        - package: mobilenetv2-c1200
+          stage: null
+          path: model/c1200/mobilenetv2-c1200
+          config: conversion/configs/c1200/mobilenetv2-c1200/reid.yaml
+          benchmark: benchmarks/c1200/mobilenetv2-c1200/reid.md
+          model_uid: 3901308349
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 128
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 128
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 3302580
+          files:
+            reid.ModelGraph.bin: 261f108643d8fbdc3e258e411e18231b72ba9f52b1caa26b52abc168631bbed5
+            reid.ModelGraph.bin.txt: 107b786b468828a4552cd86797f056edb5b7c918860fe90e35f1b913ae4bee1e
+            reid.meta: 788eb7f0c10dd9490a89cdb3f38584d80d4c854a39b3a5de05a5725685fc7d23
+            reid.sdag.bin: 0bc89f370100b2a3dc60a9195471f127a819d45287d0c22f32c81e57278c5382
+            weights.bin: 6874a0a87bfad334d2f51d2ec459cd3f6486d18d9e12a62e89287f825495f0a2
+          board_status: supported
+  reid-osnet:
+    task: reid
+    chips:
+      a1000:
+        parts:
+        - package: osnet-a1000
+          stage: null
+          path: model/a1000/osnet-a1000
+          config: conversion/configs/a1000/osnet-a1000/reid.yaml
+          benchmark: benchmarks/a1000/osnet-a1000/reid.md
+          model_uid: 1259370793
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 128
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 128
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 3250597
+          files:
+            reid.ModelGraph.bin: 93f4d3178647ae1b3199da5204dd646aeb340c60f20ea2e9710f70ea30f675e3
+            reid.ModelGraph.bin.txt: 0878b83a303ac8cf3da066688206cf681521275f7cbdf2556e86c27a457fc3c4
+            reid.meta: 3f03d947466131f5f01b5fe6339ab3b6962fbf791fd2aa60ea52582b6dfeea70
+            reid.sdag.bin: 9be2745ae8aaaba98f4345ae77267f2cb9514fa0119576367c163e50786ebfea
+            weights.bin: 31736b354bbd83d6860d0e0d6fd99a21b32f6d84b1e12d674bd4077213222019
+          board_status: supported
+      c1200:
+        parts:
+        - package: osnet-c1200
+          stage: null
+          path: model/c1200/osnet-c1200
+          config: conversion/configs/c1200/osnet-c1200/reid.yaml
+          benchmark: benchmarks/c1200/osnet-c1200/reid.md
+          model_uid: 1857849391
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 128
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 128
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 3255651
+          files:
+            reid.ModelGraph.bin: 93f4d3178647ae1b3199da5204dd646aeb340c60f20ea2e9710f70ea30f675e3
+            reid.ModelGraph.bin.txt: 0878b83a303ac8cf3da066688206cf681521275f7cbdf2556e86c27a457fc3c4
+            reid.meta: 382f07676e0b602dcfdfd6318063f5289516bd5d71772a33af90de3785495112
+            reid.sdag.bin: bd4a1688825dd8ade3832cf827dca1ca63080d45b99fd8fad4306a3c1d58fb16
+            weights.bin: 719b09800b18771835ad3280feaaee6fc5959d825b1849ac06a2c345d6d64ea5
+          board_status: supported
+  reid-resnet50:
+    task: reid
+    chips:
+      a1000:
+        parts:
+        - package: resnet50-a1000
+          stage: null
+          path: model/a1000/resnet50-a1000
+          config: conversion/configs/a1000/resnet50-a1000/reid.yaml
+          benchmark: benchmarks/a1000/resnet50-a1000/reid.md
+          model_uid: 1412100264
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 128
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 128
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 23695865
+          files:
+            reid.ModelGraph.bin: 261f108643d8fbdc3e258e411e18231b72ba9f52b1caa26b52abc168631bbed5
+            reid.ModelGraph.bin.txt: 107b786b468828a4552cd86797f056edb5b7c918860fe90e35f1b913ae4bee1e
+            reid.meta: c86056c0f1e0cbd96e0fde8b1e7df76b4c5cbe0241c91e8a75b719e014fdbeeb
+            reid.sdag.bin: 59c6df6f954144018d7884d5e19cef46b2dd75b73c0387473df2b709392f3e78
+            weights.bin: 5f939f571033f01bf87f3627da5fc475277271986a5498577dcf45729afa22e6
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnet50-c1200
+          stage: null
+          path: model/c1200/resnet50-c1200
+          config: conversion/configs/c1200/resnet50-c1200/reid.yaml
+          benchmark: benchmarks/c1200/resnet50-c1200/reid.md
+          model_uid: 489167420
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 128
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 128
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 23696054
+          files:
+            reid.ModelGraph.bin: 261f108643d8fbdc3e258e411e18231b72ba9f52b1caa26b52abc168631bbed5
+            reid.ModelGraph.bin.txt: 107b786b468828a4552cd86797f056edb5b7c918860fe90e35f1b913ae4bee1e
+            reid.meta: fdac846dc466524816f52a73f7e1eb78d2d5ccb77904340c4c14c33e30e86b88
+            reid.sdag.bin: 8254491cb0e3cacd190c45e24bfc9feb1efb33102edd1db7d6f9f0abe8f5e85a
+            weights.bin: bd81f013954515a26a941be4f50bd5b7d4ac0fb9aec876c6c6cf5cb1fda67647
+          board_status: supported
+  resnet50-bot-reid:
+    task: reid
+    chips:
+      a1000:
+        parts:
+        - package: resnet50-bot-reid-a1000
+          stage: null
+          path: model/a1000/resnet50-bot-reid-a1000
+          config: conversion/configs/a1000/resnet50-bot-reid-a1000/reid.yaml
+          benchmark: benchmarks/a1000/resnet50-bot-reid-a1000/reid.md
+          model_uid: 3743757553
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 256
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 128
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 32358892
+          files:
+            resnet50-bot-reid.ModelGraph.bin: 7a721d2ce44fd5cec59c271b210834b667238a750bb266d395589d836ac1a27c
+            resnet50-bot-reid.ModelGraph.bin.txt: cc80d11b2aa27dc3764244c15b26de986d5958aa2354aba7c9b53e285250dea0
+            resnet50-bot-reid.meta: 96eafa614edcb653d459df20ab48b18a12c13adebee18a27030a4263d42fde65
+            resnet50-bot-reid.sdag.bin: 1f2ff6ade7e4a9c1092a0d534da0f0f48cca8bda4f1ae9398648d53123a18b8f
+            weights.bin: 12530164393b45fe807666f8a87ecb0474a569c648659bfbae623afcfc9d5d62
+          board_status: supported
+      c1200:
+        parts:
+        - package: resnet50-bot-reid-c1200
+          stage: null
+          path: model/c1200/resnet50-bot-reid-c1200
+          config: conversion/configs/c1200/resnet50-bot-reid-c1200/reid.yaml
+          benchmark: benchmarks/c1200/resnet50-bot-reid-c1200/reid.md
+          model_uid: 1760577965
+          inputs:
+          - name: input
+            shape:
+            - 1
+            - 3
+            - 256
+            - 128
+            dtype: INT8
+            ctype: DEFAULT
+            dorder: WHD
+            pitch:
+            - 128
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 32358826
+          files:
+            resnet50-bot-reid.ModelGraph.bin: 7a721d2ce44fd5cec59c271b210834b667238a750bb266d395589d836ac1a27c
+            resnet50-bot-reid.ModelGraph.bin.txt: cc80d11b2aa27dc3764244c15b26de986d5958aa2354aba7c9b53e285250dea0
+            resnet50-bot-reid.meta: b9d321a357585d015c496f58587acaf289f7f5be4050acdee7213fae389f6a84
+            resnet50-bot-reid.sdag.bin: 3dd06a6c122387406328629e55603630f8a11535d014a1908b47f4a23ba1d318
+            weights.bin: 04b7403b5403d3226ed34e813002ce0e5ec844658cb14b41b8beedda905c533d
+          board_status: supported

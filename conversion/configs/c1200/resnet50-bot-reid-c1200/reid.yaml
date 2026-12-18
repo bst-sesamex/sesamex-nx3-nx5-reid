@@ -1,0 +1,59 @@
+# BSTNNX 8.3.1 compile config for model/c1200/resnet50-bot-reid-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/resnet50-bot-reid-c1200/reid.yaml
+# BSTNNX 8.3.1 main flow for resnet50-bot-reid (FastReID BoT-R50, Market-1501, BNNeck folded into a Gemm) -> C1200.
+# Calibration: percentile_0.9999, size_limit 200; input = (RGB - mean) / std float npy, NCHW [1,3,256,128] (see export_calib_reid.py).
+DSP_int16_priority: true
+EDP_int16_priority: true
+GEMM_int16_priority: true
+accuracy_level: 2
+auto_dal.dal_model: true
+auto_dal.tuning_mode: all
+calibration_method: percentile_0.9999
+convert_concat_to_edp: all
+device_engine: C1200
+enable_dsp_custom: false
+enable_static_dag: true
+inputs:
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npy/resnet50-bot-reid
+  name: input
+  non_image_input: true
+license_free: true
+merge_output_convs: false
+model_name: resnet50-bot-reid
+model_path: ./assets/resnet50-bot-reid/resnet50-bot-reid.onnx
+net_batch_size: 1
+no_convert_matmul_gemm_to_conv: all
+optimization_passes_config:
+  remove:
+  - fuse_lonely_arith_with_conv
+  - fuse_conv_add
+priority_range: 100-700, 1500
+quantization_method: weight_perchannel
+result_dir: ./output/resnet50-bot-reid-c1200
+resume: false
+save_output_level: 1
+size_limit: 200
+skip_load_check: true
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage
+- priority: 300
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- priority: 1500
+  stage_name: userland_stage
+tensor_order:
+  input: WHD
+user_auto_test: false

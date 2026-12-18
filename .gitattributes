@@ -1,0 +1,1 @@
+conversion/assets/resnet50-bot-reid/resnet50-bot-reid.onnx filter=lfs diff=lfs merge=lfs -text
