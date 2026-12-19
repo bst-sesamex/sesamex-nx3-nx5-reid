@@ -19,13 +19,13 @@ bstnnx_run --config configs/c1200/mobilenetv2-c1200/reid.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `mobilenetv2-a1000` | [configs/a1000/mobilenetv2-a1000/reid.yaml](configs/a1000/mobilenetv2-a1000/reid.yaml) | `./assets/mobilenetv2/mobilenetv2_x1_0_1dot0_market.pth.onnx` | 是 | `./calibration_images/mobilenetv2` |
-| C1200 | `mobilenetv2-c1200` | [configs/c1200/mobilenetv2-c1200/reid.yaml](configs/c1200/mobilenetv2-c1200/reid.yaml) | `./assets/mobilenetv2/mobilenetv2_x1_0_1dot0_market.pth.onnx` | 是 | `./calibration_images/mobilenetv2` |
-| A1000 | `osnet-a1000` | [configs/a1000/osnet-a1000/reid.yaml](configs/a1000/osnet-a1000/reid.yaml) | `./assets/osnet/osnet_x1_0_market_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip.onnx` | 是 | `./calibration_images/osnet` |
-| C1200 | `osnet-c1200` | [configs/c1200/osnet-c1200/reid.yaml](configs/c1200/osnet-c1200/reid.yaml) | `./assets/osnet/osnet_x1_0_market_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip.onnx` | 是 | `./calibration_images/osnet` |
-| A1000 | `resnet50-a1000` | [configs/a1000/resnet50-a1000/reid.yaml](configs/a1000/resnet50-a1000/reid.yaml) | `./assets/resnet50/resnet50_market_xent.pth.onnx` | 是 | `./calibration_images/resnet50` |
-| C1200 | `resnet50-c1200` | [configs/c1200/resnet50-c1200/reid.yaml](configs/c1200/resnet50-c1200/reid.yaml) | `./assets/resnet50/resnet50_market_xent.pth.onnx` | 是 | `./calibration_images/resnet50` |
-| A1000 | `resnet50-bot-reid-a1000` | [configs/a1000/resnet50-bot-reid-a1000/reid.yaml](configs/a1000/resnet50-bot-reid-a1000/reid.yaml) | `./assets/resnet50-bot-reid/resnet50-bot-reid.onnx` | 是 | `./calibration_npy/resnet50-bot-reid` |
-| C1200 | `resnet50-bot-reid-c1200` | [configs/c1200/resnet50-bot-reid-c1200/reid.yaml](configs/c1200/resnet50-bot-reid-c1200/reid.yaml) | `./assets/resnet50-bot-reid/resnet50-bot-reid.onnx` | 是 | `./calibration_npy/resnet50-bot-reid` |
+| NX-3000-D008-M | `mobilenetv2-a1000` | [configs/a1000/mobilenetv2-a1000/reid.yaml](configs/a1000/mobilenetv2-a1000/reid.yaml) | `./assets/mobilenetv2/mobilenetv2_x1_0_1dot0_market.pth.onnx` | 是 | `./calibration_images/mobilenetv2` |
+| NX-5000-D016-M | `mobilenetv2-c1200` | [configs/c1200/mobilenetv2-c1200/reid.yaml](configs/c1200/mobilenetv2-c1200/reid.yaml) | `./assets/mobilenetv2/mobilenetv2_x1_0_1dot0_market.pth.onnx` | 是 | `./calibration_images/mobilenetv2` |
+| NX-3000-D008-M | `osnet-a1000` | [configs/a1000/osnet-a1000/reid.yaml](configs/a1000/osnet-a1000/reid.yaml) | `./assets/osnet/osnet_x1_0_market_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip.onnx` | 是 | `./calibration_images/osnet` |
+| NX-5000-D016-M | `osnet-c1200` | [configs/c1200/osnet-c1200/reid.yaml](configs/c1200/osnet-c1200/reid.yaml) | `./assets/osnet/osnet_x1_0_market_256x128_amsgrad_ep150_stp60_lr0.0015_b64_fb10_softmax_labelsmooth_flip.onnx` | 是 | `./calibration_images/osnet` |
+| NX-3000-D008-M | `resnet50-a1000` | [configs/a1000/resnet50-a1000/reid.yaml](configs/a1000/resnet50-a1000/reid.yaml) | `./assets/resnet50/resnet50_market_xent.pth.onnx` | 是 | `./calibration_images/resnet50` |
+| NX-5000-D016-M | `resnet50-c1200` | [configs/c1200/resnet50-c1200/reid.yaml](configs/c1200/resnet50-c1200/reid.yaml) | `./assets/resnet50/resnet50_market_xent.pth.onnx` | 是 | `./calibration_images/resnet50` |
+| NX-3000-D008-M | `resnet50-bot-reid-a1000` | [configs/a1000/resnet50-bot-reid-a1000/reid.yaml](configs/a1000/resnet50-bot-reid-a1000/reid.yaml) | `./assets/resnet50-bot-reid/resnet50-bot-reid.onnx` | 是 | `./calibration_npy/resnet50-bot-reid` |
+| NX-5000-D016-M | `resnet50-bot-reid-c1200` | [configs/c1200/resnet50-bot-reid-c1200/reid.yaml](configs/c1200/resnet50-bot-reid-c1200/reid.yaml) | `./assets/resnet50-bot-reid/resnet50-bot-reid.onnx` | 是 | `./calibration_npy/resnet50-bot-reid` |

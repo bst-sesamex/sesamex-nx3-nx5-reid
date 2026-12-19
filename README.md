@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # Person Re-Identification (ReID)
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-Person Re-Identification embedding extractors covering Torchreid (`MobileNetV2`, `OSNet x1.0`, `ResNet-50`) and Strong Baseline BoT (`ResNet-50 BoT`), 256x128 RGB input. Models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Person Re-Identification embedding extractors covering Torchreid (`MobileNetV2`, `OSNet x1.0`, `ResNet-50`) and Strong Baseline BoT (`ResNet-50 BoT`), 256x128 RGB input. Models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -23,7 +23,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent FPS | NX-5 (C1200) equivalent FPS |
+| Model | Task | Input | Parts | NX-3000-D008-M (FPS) | NX-5000-D016-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `reid-mobilenetv2` | Person re-identification | 1x3x256x128 | 1 | [1474.80](benchmarks/a1000/mobilenetv2-a1000/reid.md) | [2169.86](benchmarks/c1200/mobilenetv2-c1200/reid.md) |
 | `reid-osnet` | Person re-identification | 1x3x256x128 | 1 | [250.17](benchmarks/a1000/osnet-a1000/reid.md) | [376.53](benchmarks/c1200/osnet-c1200/reid.md) |
@@ -38,16 +38,16 @@ This page reports on-board inference performance. For retrieval accuracy, evalua
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `reid-mobilenetv2` | `mobilenetv2-a1000` | 3.1 MiB | [1](conversion/configs/a1000/mobilenetv2-a1000/reid.yaml) | [1](benchmarks/a1000/mobilenetv2-a1000/reid.md) |
-| C1200 | `reid-mobilenetv2` | `mobilenetv2-c1200` | 3.1 MiB | [1](conversion/configs/c1200/mobilenetv2-c1200/reid.yaml) | [1](benchmarks/c1200/mobilenetv2-c1200/reid.md) |
-| A1000 | `reid-osnet` | `osnet-a1000` | 3.1 MiB | [1](conversion/configs/a1000/osnet-a1000/reid.yaml) | [1](benchmarks/a1000/osnet-a1000/reid.md) |
-| C1200 | `reid-osnet` | `osnet-c1200` | 3.1 MiB | [1](conversion/configs/c1200/osnet-c1200/reid.yaml) | [1](benchmarks/c1200/osnet-c1200/reid.md) |
-| A1000 | `reid-resnet50` | `resnet50-a1000` | 22.6 MiB | [1](conversion/configs/a1000/resnet50-a1000/reid.yaml) | [1](benchmarks/a1000/resnet50-a1000/reid.md) |
-| C1200 | `reid-resnet50` | `resnet50-c1200` | 22.6 MiB | [1](conversion/configs/c1200/resnet50-c1200/reid.yaml) | [1](benchmarks/c1200/resnet50-c1200/reid.md) |
-| A1000 | `resnet50-bot-reid` | `resnet50-bot-reid-a1000` | 30.9 MiB | [1](conversion/configs/a1000/resnet50-bot-reid-a1000/reid.yaml) | [1](benchmarks/a1000/resnet50-bot-reid-a1000/reid.md) |
-| C1200 | `resnet50-bot-reid` | `resnet50-bot-reid-c1200` | 30.9 MiB | [1](conversion/configs/c1200/resnet50-bot-reid-c1200/reid.yaml) | [1](benchmarks/c1200/resnet50-bot-reid-c1200/reid.md) |
+| NX-3000-D008-M | `reid-mobilenetv2` | `mobilenetv2-a1000` | 3.1 MiB | [1](conversion/configs/a1000/mobilenetv2-a1000/reid.yaml) | [1](benchmarks/a1000/mobilenetv2-a1000/reid.md) |
+| NX-5000-D016-M | `reid-mobilenetv2` | `mobilenetv2-c1200` | 3.1 MiB | [1](conversion/configs/c1200/mobilenetv2-c1200/reid.yaml) | [1](benchmarks/c1200/mobilenetv2-c1200/reid.md) |
+| NX-3000-D008-M | `reid-osnet` | `osnet-a1000` | 3.1 MiB | [1](conversion/configs/a1000/osnet-a1000/reid.yaml) | [1](benchmarks/a1000/osnet-a1000/reid.md) |
+| NX-5000-D016-M | `reid-osnet` | `osnet-c1200` | 3.1 MiB | [1](conversion/configs/c1200/osnet-c1200/reid.yaml) | [1](benchmarks/c1200/osnet-c1200/reid.md) |
+| NX-3000-D008-M | `reid-resnet50` | `resnet50-a1000` | 22.6 MiB | [1](conversion/configs/a1000/resnet50-a1000/reid.yaml) | [1](benchmarks/a1000/resnet50-a1000/reid.md) |
+| NX-5000-D016-M | `reid-resnet50` | `resnet50-c1200` | 22.6 MiB | [1](conversion/configs/c1200/resnet50-c1200/reid.yaml) | [1](benchmarks/c1200/resnet50-c1200/reid.md) |
+| NX-3000-D008-M | `resnet50-bot-reid` | `resnet50-bot-reid-a1000` | 30.9 MiB | [1](conversion/configs/a1000/resnet50-bot-reid-a1000/reid.yaml) | [1](benchmarks/a1000/resnet50-bot-reid-a1000/reid.md) |
+| NX-5000-D016-M | `resnet50-bot-reid` | `resnet50-bot-reid-c1200` | 30.9 MiB | [1](conversion/configs/c1200/resnet50-bot-reid-c1200/reid.yaml) | [1](benchmarks/c1200/resnet50-bot-reid-c1200/reid.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -79,7 +79,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3 where supported)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M where supported)
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 reid-osnet
 sh tools/run.sh reid-osnet --chip c1200
